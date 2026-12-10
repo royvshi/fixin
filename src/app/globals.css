@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-white text-ink antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid #6e42e5;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  button {
+    @apply select-none;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-btn bg-primary px-4 py-3 text-sm font-semibold text-white transition hover:bg-primary-hover active:scale-[.98] disabled:cursor-not-allowed disabled:bg-line disabled:text-muted;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center rounded-btn border border-line bg-white px-4 py-2.5 text-sm font-semibold text-ink transition hover:bg-tile active:scale-[.98];
+  }
+  .card {
+    @apply rounded-card border border-line bg-white;
+  }
+  .container-page {
+    @apply mx-auto w-full max-w-[1200px] px-4 md:px-6;
+  }
+  .skeleton {
+    @apply relative overflow-hidden rounded-tile bg-tile;
+  }
+  .skeleton::after {
+    content: "";
+    @apply absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-white/70 to-transparent;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+@keyframes progress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
